@@ -26,10 +26,13 @@ jobs:
       # is off by default. Leaving multilib off would report the lib32-*
       # packages as missing -- a false alarm produced by the audit's own
       # environment rather than by the data being audited.
+      # -Syu, not -Sy: the image lags the repositories, and a partial upgrade
+      # breaks as soon as a file moves between packages (2026-11-16: libssl.so.3
+      # moved from openssl to openssl-3 and -Sy failed on conflicting files).
       - name: Enable multilib and install prerequisites
         run: |
           printf '\n[multilib]\nInclude = /etc/pacman.d/mirrorlist\n' >> /etc/pacman.conf
-          pacman -Sy --noconfirm git python
+          pacman -Syu --noconfirm git python
 
       - uses: actions/checkout@v4
 
