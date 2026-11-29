@@ -41,6 +41,7 @@ from . import (
     trim,
     uki,
     virt,
+    warp,
     waydroid,
     wifi_power_save,
     writeback,
@@ -307,6 +308,7 @@ TASKS: tuple[Task, ...] = (
         group="network",
         state=net_static.status,
     ),
+    Task("warp", "task.warp", warp.setup, group="network"),
     Task(
         "printing",
         "task.printing",
