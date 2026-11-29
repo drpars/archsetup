@@ -363,6 +363,13 @@ id = "common"
   note = { tr = "zathura için PostScript desteği", en = "PostScript support for zathura" }
   default = false
 
+  # zathura ePub'i sabit sayfa olarak ciziyor: yazi boyu da tema da yok.
+  # Kitap okumak icin ayri bir okuyucu gerekiyor. .desktop dosyasi PDF'i
+  # listelemiyor ama PDF'i de aciyor; DOCX'i okumuyor, o is LibreOffice'te.
+  [[category.packages]]
+  name = "foliate"
+  note = { tr = "E-kitap okuyucu (EPUB, MOBI, FB2, CBZ)", en = "E-book reader (EPUB, MOBI, FB2, CBZ)" }
+
   [[category.packages]]
   name = "openrgb"
   note = { tr = "RGB aydınlatma denetimi; üretici yazılımı gerekmez", en = "RGB lighting control; no vendor software needed" }
