@@ -166,6 +166,8 @@ not_where_expected = "The install finished but {path} is missing; check the proj
 shadowed = "WARNING: {old} comes first on PATH, so the new build ({new}) stays shadowed. Remove the old copy."
 path_missing = "{path} is not on PATH; add it in your shell configuration."
 done = "{name} is ready. Run it with: {command}"
+self_updates = "{name} updates itself in the background; nothing to do."
+patch_mismatch = "The installer script has changed and was not run: {url}\nThe expected line was found {count} times (expected 1): {line}"
 
 [asus]
 nvidia_hint = "On a hybrid NVIDIA laptop, also run the 'NVIDIA Laptop Power Management' task."
@@ -642,6 +644,8 @@ claude_code = "Claude Code"
 claude_code_desc = "Official installer script (claude.ai/install.sh) — ~/.local/bin"
 codewhale = "Codewhale"
 codewhale_desc = "Official installer script (codewhale.net/install.sh) — ~/.local/bin"
+antigravity = "Antigravity CLI"
+antigravity_desc = "Official installer script (antigravity.google/cli/install.sh) — ~/.local/bin, shell profiles left alone"
 ssh_rotate = "Rotate SSH Key"
 ssh_rotate_desc = "Loss/leak: archive the old key, generate a new one, print what to remove"
 ssh_authorize = "Authorise an SSH Key"

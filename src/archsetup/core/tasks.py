@@ -380,6 +380,12 @@ TASKS: tuple[Task, ...] = (
         coding_agents.install_codewhale,
         group="agents",
     ),
+    Task(
+        "antigravity",
+        "task.antigravity",
+        coding_agents.install_antigravity,
+        group="agents",
+    ),
     Task("bat-cache", "task.bat_cache", bat_cache, group="config"),
     Task(
         "uki-preset",

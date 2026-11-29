@@ -166,6 +166,8 @@ not_where_expected = "Kurulum bitti ama {path} bulunamadı; projenin kurulum bel
 shadowed = "DİKKAT: PATH'te önce {old} geliyor; yeni sürüm ({new}) gölgede kalır. Eski kopyayı kaldırın."
 path_missing = "{path} PATH'te değil; kabuk yapılandırmanıza ekleyin."
 done = "{name} hazır. Çalıştırmak için: {command}"
+self_updates = "{name} kendini arka planda güncelliyor; yapılacak bir şey yok."
+patch_mismatch = "Kurucu betik değişmiş, çalıştırılmadı: {url}\nAranan satır {count} kez bulundu (1 bekleniyordu): {line}"
 
 [asus]
 nvidia_hint = "NVIDIA hibrit dizüstünüz varsa 'NVIDIA Dizüstü Güç Yönetimi' görevini de çalıştırın."
@@ -642,6 +644,8 @@ claude_code = "Claude Code"
 claude_code_desc = "Resmi kurucu betiği (claude.ai/install.sh) — ~/.local/bin"
 codewhale = "Codewhale"
 codewhale_desc = "Resmi kurucu betiği (codewhale.net/install.sh) — ~/.local/bin"
+antigravity = "Antigravity CLI"
+antigravity_desc = "Resmi kurucu betiği (antigravity.google/cli/install.sh) — ~/.local/bin, kabuk dosyalarına dokunmadan"
 ssh_rotate = "SSH Anahtarını Yenile"
 ssh_rotate_desc = "Kayıp/sızıntı: eskisini arşivle, yenisini üret, silinecek parmak izini yaz"
 ssh_authorize = "SSH Anahtari Yetkilendir"

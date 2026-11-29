@@ -1770,6 +1770,86 @@ def test_an_older_copy_earlier_on_path_is_reported(tmp_path, monkeypatch, capsys
     assert str(npm_copy) in capsys.readouterr().out
 
 
+# Antigravity'nin kurucu betiginin son adimi, birebir (2026-11-29'da indirildi).
+AGY_SCRIPT_TAIL = '''\
+if [ -n "$CUSTOM_DIR" ]; then
+    # Run with custom directory and absorb non-fatal soft warning exits
+    "$BINARY_PATH" install --dir "$CUSTOM_DIR" || true
+else
+    # Run standard configuration and absorb non-fatal soft warning exits
+    "$BINARY_PATH" install || true
+fi
+'''
+
+
+def _agy_env(tmp_path, monkeypatch, runlog, body):
+    bindir = tmp_path / "bin"
+    bindir.mkdir()
+    monkeypatch.setattr(coding_agents, "LOCAL_BIN", bindir)
+    monkeypatch.setattr(coding_agents.shutil, "which",
+                        lambda name: "/usr/bin/curl" if name == "curl" else None)
+    seen = {}
+
+    def fake_run(cmd, **kwargs):
+        runlog(cmd)
+        if cmd[0] == "curl":
+            Path(cmd[-1]).write_text(body)
+        else:
+            seen["script"] = Path(cmd[-1]).read_text()
+            (bindir / "agy").write_text("")
+        return 0
+
+    monkeypatch.setattr(coding_agents, "run", fake_run)
+    monkeypatch.setenv("PATH", str(bindir))
+    return seen
+
+
+def test_antigravity_script_runs_with_skip_path(tmp_path, monkeypatch, runlog):
+    """`agy install` kabuk dosyalarina PATH satiri yaziyor, symlink'i izleyerek.
+
+    ~/.zshrc dotfiles'a bagliysa yazilan dosya deponun surumlenen dosyasidir.
+    Betik bayrak gecirmiyor; --skip-path calistirmadan once eklenmeli.
+    """
+    seen = _agy_env(tmp_path, monkeypatch, runlog, "#!/bin/bash\n" + AGY_SCRIPT_TAIL)
+
+    assert coding_agents.install_antigravity() == 0
+
+    assert runlog.calls[1][0] == "bash"
+    assert '"$BINARY_PATH" install --skip-path || true' in seen["script"]
+    assert '"$BINARY_PATH" install || true' not in seen["script"]
+    # --dir kolu dokunulmadan kalir (archsetup onu kullanmiyor)
+    assert '"$BINARY_PATH" install --dir "$CUSTOM_DIR" || true' in seen["script"]
+
+
+@pytest.mark.parametrize("body", [
+    "#!/bin/bash\n\"$BINARY_PATH\" setup\n",  # satir yeniden yazilmis
+    "#!/bin/bash\n" + AGY_SCRIPT_TAIL * 2,     # iki kez -- hangisi?
+])
+def test_antigravity_changed_script_is_not_run(tmp_path, monkeypatch, runlog, body):
+    """Yama tutmazsa betik yamasiz calismaz: dotfiles'i kirletmek yerine dur."""
+    _agy_env(tmp_path, monkeypatch, runlog, body)
+
+    assert coding_agents.install_antigravity() != 0
+    assert [c[0] for c in runlog.calls] == ["curl"]
+
+
+def test_antigravity_existing_binary_skips_the_script(tmp_path, monkeypatch, capsys, runlog):
+    """Betik ikili varken hicbir sey yapmadan cikiyor; ikili kendini guncelliyor.
+
+    "Guncellensin mi?" sorusu evet cevabiyla bile bir sey yapmazdi.
+    """
+    monkeypatch.setattr(
+        coding_agents.shutil, "which",
+        lambda name: {"curl": "/usr/bin/curl", "agy": "/home/u/.local/bin/agy"}.get(name),
+    )
+    monkeypatch.setattr(coding_agents, "ask_yes",
+                        lambda q: pytest.fail("soru sorulmamali"))
+    monkeypatch.setattr(coding_agents, "run", runlog)
+
+    assert coding_agents.install_antigravity() == 0
+    assert runlog.calls == []
+
+
 def test_sleep_services_task_leaves_out_the_laptop_only_bits(monkeypatch, tmp_path):
     """Masaustu de bu gorevi calistirabilmeli.
 
